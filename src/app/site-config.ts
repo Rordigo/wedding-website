@@ -129,9 +129,9 @@ export const siteConfig: SiteConfig = {
   monogram: 'A & R',
   hashtag: '#ArianeERodrigo2027',
 
-  weddingDateISO: '2027-03-12T18:00:00',
+  weddingDateISO: '2027-03-12T18:30:00',
   displayDate: 'Sexta-feira, 12 de março de 2027',
-  displayTime: 'Às dezoito horas',
+  displayTime: 'Às dezoito horas e trinta',
   location: 'São Paulo - SP, Brasil',
   invitationLine: 'Junto de suas famílias, convidam você para celebrar o seu casamento',
 
@@ -151,7 +151,7 @@ export const siteConfig: SiteConfig = {
     {
       title: 'Cerimônia & Festa',
       icon: 'bi-heart',
-      time: '18h00 – 01h00',
+      time: '18h30 – 01h00',
       venue: 'Mansão Capricho',
       address: 'Avenida Nova Cantareira, 4238 — Tucuruvi, São Paulo - SP, 02340-001',
       mapUrl:
@@ -161,11 +161,9 @@ export const siteConfig: SiteConfig = {
   ],
 
   schedule: [
-    { time: '18h00', title: 'Recepção', description: 'Recepção e drinks de boas-vindas.', icon: 'bi-cup-straw' },
-    { time: '19h00', title: 'Cerimônia', description: 'O momento em que dizemos "sim".', icon: 'bi-heart' },
+    { time: '18h30', title: 'Cerimônia & Recepção', description: 'O momento em que dizemos "sim", seguido dos drinks de boas-vindas.', icon: 'bi-heart' },
     { time: '20h00', title: 'Jantar', description: 'Um jantar à mesa com discursos.', icon: 'bi-egg-fried' },
-    { time: '21h30', title: 'Primeira Dança', description: 'Nossa primeira dança como casal.', icon: 'bi-music-note-beamed' },
-    { time: '22h00', title: 'Festa', description: 'Música e dança a noite toda.', icon: 'bi-stars' },
+    { time: '21h00', title: 'Festa', description: 'Música e dança a noite toda.', icon: 'bi-stars' },
     { time: '01h00', title: 'Encerramento', description: 'Encerramento da celebração.', icon: 'bi-moon-stars' },
   ],
 
@@ -186,7 +184,7 @@ export const siteConfig: SiteConfig = {
     intro:
       'Seria uma honra ter você celebrando conosco. Por favor, avise-nos se poderá comparecer.',
     deadline: 'Por favor, confirme até 31 de dezembro de 2026',
-    googleFormUrl: 'https://forms.gle/your-google-form-link', // ← cole aqui o link do seu Google Forms
+    googleFormUrl: 'https://forms.gle/MZpizzP6NKrX9uoaA', // ← cole aqui o link do seu Google Forms
   },
 
   pix: {
@@ -211,6 +209,9 @@ export const siteConfig: SiteConfig = {
     web3formsAccessKey: '3054b242-ef88-41a9-a1e7-afed36780f5b', // ← cole aqui a access key do Web3Forms (https://web3forms.com)
   },
 
+  // Não exibido no momento: a seção de Hospedagem está comentada em
+  // home-page.component.ts e no menu (navbar.component.ts). Os dados abaixo
+  // ficam guardados para quando ela voltar.
   travel: {
     intro: 'Vindo de fora da cidade? Aqui estão alguns lugares que recomendamos para a sua estadia.',
     items: [
@@ -239,28 +240,28 @@ export const siteConfig: SiteConfig = {
     {
       question: 'O que devo vestir?',
       answer:
-        'O traje é formal / black tie opcional. Pense em algo elegante — vestidos longos e ternos. A cerimônia e a recepção acontecem parcialmente ao ar livre, sobre a grama, então escolha os sapatos de acordo.',
+        'O traje é social ou esporte fino. Lembre-se de vir confortável. A cerimônia e a recepção acontecem parcialmente ao ar livre, mas o resto do evento é em ambiente fechado.',
     },
     {
       question: 'Posso levar um acompanhante?',
       answer:
-        'Devido ao espaço limitado, só conseguimos acomodar os convidados nomeados no seu convite. O formulário de confirmação mostrará quantos lugares reservamos para você.',
-    },
-    {
-      question: 'As crianças são bem-vindas?',
-      answer:
-        'Amamos os pequenos, mas esta será uma celebração apenas para adultos, para que todos possam relaxar e aproveitar a noite.',
+        'Devido ao espaço limitado, só conseguimos acomodar os convidados nomeados no seu convite.',
     },
     {
       question: 'Há estacionamento?',
       answer:
-        'Sim, há estacionamento gratuito nos locais da cerimônia e da recepção. Também recomendamos combinar um táxi caso pretenda aproveitar os vinhos.',
+        'Sim, há estacionamento com manobrista no local, com valor de R$30,00 por veículo. Lembrando que haverá bar liberado, então caso planeje beber, de preferência por chamar um taxi um carro de aplicativo.',
     },
     {
       question: 'Que horas devo chegar?',
       answer:
-        'Por favor, procure chegar até as 18h00 para a recepção, antes de a cerimônia começar, às 19h00.',
+        'Por favor, procure chegar um pouco antes das 18h30, horário em que a cerimônia começa.',
     },
+    {
+      question: 'Outras dúvidas',
+      answer:
+        'Pode nos perguntar diretamente no whatsapp (11) 93338-3357',
+    }
   ],
 
   footerMessage: 'Mal podemos esperar para celebrar com você.',

@@ -4,7 +4,8 @@ import { StoryComponent } from '../components/story.component';
 import { DetailsComponent } from '../components/details.component';
 import { ScheduleComponent } from '../components/schedule.component';
 import { PhotoBandComponent } from '../components/photo-band.component';
-import { TravelComponent } from '../components/travel.component';
+// Seção de Hospedagem desativada — descomente para voltar a exibi-la.
+// import { TravelComponent } from '../components/travel.component';
 import { RegistryComponent } from '../components/registry.component';
 import { RsvpComponent } from '../components/rsvp.component';
 import { FaqComponent } from '../components/faq.component';
@@ -19,7 +20,7 @@ import { siteConfig } from '../site-config';
     DetailsComponent,
     ScheduleComponent,
     PhotoBandComponent,
-    TravelComponent,
+    // TravelComponent,
     RegistryComponent,
     RsvpComponent,
     FaqComponent,
@@ -33,8 +34,10 @@ import { siteConfig } from '../site-config';
     <app-photo-band [images]="cfg.photoBands[2]" />
     <app-schedule />
     <app-photo-band [images]="cfg.photoBands[3]" />
+    <!-- Seção de Hospedagem desativada (com a faixa de fotos que a seguia):
     <app-travel />
     <app-photo-band [images]="cfg.photoBands[4]" />
+    -->
     <app-registry />
     <app-photo-band [images]="cfg.photoBands[5]" />
     <app-rsvp />

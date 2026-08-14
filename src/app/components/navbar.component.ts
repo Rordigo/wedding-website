@@ -148,7 +148,8 @@ export class NavbarComponent {
     { label: 'Nossa História', fragment: 'story' },
     { label: 'Detalhes', fragment: 'details' },
     { label: 'Programação', fragment: 'schedule' },
-    { label: 'Hospedagem', fragment: 'travel' },
+    // Seção de Hospedagem desativada — descomente junto com <app-travel /> na home.
+    // { label: 'Hospedagem', fragment: 'travel' },
     { label: 'Dúvidas', fragment: 'faq' },
   ];
 
