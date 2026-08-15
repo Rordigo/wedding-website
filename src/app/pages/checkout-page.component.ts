@@ -17,7 +17,7 @@ type CheckoutStep = 'list' | 'payment' | 'card' | 'done';
         <div class="text-center">
           <p class="section-eyebrow">{{ heading().eyebrow }}</p>
           <h2 class="section-title">{{ heading().title }}</h2>
-          <div class="ornament"><i class="bi" [class]="heading().icon"></i></div>
+          <div class="ornament"><i [class]="heading().icon"></i></div>
         </div>
 
         @switch (step()) {

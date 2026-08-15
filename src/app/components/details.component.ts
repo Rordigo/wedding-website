@@ -21,7 +21,7 @@ import { siteConfig } from '../site-config';
           @for (ev of cfg.events; track ev.title) {
             <div class="col-md-6 col-lg-5">
               <div class="detail-card h-100" appReveal>
-                <div class="detail-icon"><i class="bi" [class]="ev.icon"></i></div>
+                <div class="detail-icon"><i [class]="ev.icon"></i></div>
                 <h3 class="detail-title">{{ ev.title }}</h3>
                 <p class="detail-time">{{ ev.time }}</p>
                 <p class="detail-venue mb-1">{{ ev.venue }}</p>

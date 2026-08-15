@@ -20,7 +20,7 @@ import { siteConfig } from '../site-config';
           @for (place of cfg.travel.items; track place.title) {
             <div class="col-md-6 col-lg-5">
               <div class="travel-card h-100 d-flex" appReveal>
-                <div class="travel-icon"><i class="bi" [class]="place.icon"></i></div>
+                <div class="travel-icon"><i [class]="place.icon"></i></div>
                 <div>
                   <h3 class="travel-title">{{ place.title }}</h3>
                   <p class="travel-price mb-1">{{ place.time }}</p>

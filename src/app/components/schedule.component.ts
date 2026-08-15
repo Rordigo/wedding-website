@@ -20,7 +20,7 @@ import { siteConfig } from '../site-config';
             <div class="schedule-item" appReveal>
               <div class="schedule-time">{{ item.time }}</div>
               <div class="schedule-marker">
-                <i class="bi" [class]="item.icon"></i>
+                <i [class]="item.icon"></i>
               </div>
               <div class="schedule-body">
                 <h3 class="schedule-title">{{ item.title }}</h3>

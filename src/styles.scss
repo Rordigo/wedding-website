@@ -244,3 +244,32 @@ a {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---- Ícones do Google (Material Symbols) ------------------
+   Além de Bootstrap Icons ('bi-heart') e Font Awesome
+   ('fa-solid fa-wine-glass'), o campo `icon` do site-config
+   aceita ícones do Google no formato 'gm-nome'.
+
+   Eles são desenhados como máscara do SVG, então herdam o
+   tamanho (1em) e a cor (currentColor) da mesma forma que os
+   ícones de fonte — sem precisar de nenhuma biblioteca extra.
+
+   Para adicionar outro ícone do Google:
+     1. baixe o SVG em https://fonts.google.com/icons
+        (estilo "Material Symbols", 24px) para public/icons/;
+     2. acrescente uma linha aqui, como as de baixo.
+   Ícones do Google: licença Apache 2.0.                      */
+[class^='gm-'],
+[class*=' gm-'] {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: var(--gm-icon) center / contain no-repeat;
+  mask: var(--gm-icon) center / contain no-repeat;
+}
+
+.gm-attractions {
+  --gm-icon: url('/icons/attractions.svg');
+}

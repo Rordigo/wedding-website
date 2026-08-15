@@ -30,7 +30,7 @@ import { CartService } from '../cart.service';
                 [class.selected]="cart.quantityOf(gift) > 0"
                 appReveal
               >
-                <div class="gift-icon"><i class="bi" [class]="gift.icon"></i></div>
+                <div class="gift-icon"><i [class]="gift.icon"></i></div>
                 <h3 class="gift-title">{{ gift.name }}</h3>
                 <p class="text-muted mb-3">{{ gift.description }}</p>
                 <p class="gift-value">{{ formatBRL(gift.value) }}</p>

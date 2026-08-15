@@ -13,7 +13,8 @@
 
 export interface EventDetail {
   title: string;
-  icon: string; // Classe do Bootstrap Icons, ex.: 'bi-heart'
+  // Bootstrap Icons ('bi-heart') ou Font Awesome, com o estilo junto ('fa-solid fa-wine-glass').
+  icon: string;
   time: string;
   venue: string;
   address: string;
@@ -199,9 +200,28 @@ export const siteConfig: SiteConfig = {
     directPixNote:
       'Para enviar outros valores, sem a seleção de presente, pode fazer um Pix direto para 11933383357 (Rodrigo Chioca Anater).',
     gifts: [
-      { name: 'Um cafezinho', description: 'Para as nossas manhãs juntos.', icon: 'bi-cup-hot', value: 5 },
-      { name: 'Uma taça de vinho', description: 'Para brindarmos à nova fase.', icon: 'bi-cup-straw', value: 10 },
-      { name: 'Um pé de lavanda', description: 'Para florescer no nosso lar.', icon: 'bi-flower1', value: 12 },
+      { name: 'Uma boa garrafa de vinho', description: 'Para celebrar bons tempos', icon: 'fa-solid fa-wine-glass', value: 200 },
+      { name: 'Uma garrafa de vinho', description: 'Para celebrar... tempos', icon: 'fa-solid fa-wine-bottle', value: 40 },
+      { name: 'Um novo disco pra nossa vitrola', description: 'Aceitamos recomendação de música', icon: 'fa-solid fa-compact-disc', value: 250 },
+      
+      { name: 'Passagens para Chapecó', description: 'Para visitar Salgado Filho, nós dois e a Ginga (só ida)', icon: 'bi-airplane', value: 900 },
+      { name: 'Passagens para Araçatuba', description: 'Para visitar Guararapes, nós dois de Buser (ida e volta)', icon: 'bi-bus-front', value: 600 },
+      { name: 'Creche da Ginga', description: 'Mensalidade da creche pra 1x por semana', icon: 'fa-solid fa-shield-dog', value: 500 },
+      
+      { name: 'Ingressos Museu do Louvre', description: 'Um pouco de cultura na nossa lua de mel', icon: 'fa-solid fa-building-columns', value: 400  },
+      { name: 'Ingresso London Eye', description: 'Um pouco de diversão na nossa lua de mel', icon: 'gm-attractions', value: 500 },
+      { name: 'Passeio pelos canais de Amsterdã', description: 'Um pouco de romance na nossa lua de mel', icon: 'fa-solid fa-sailboat', value: 300 },
+      
+      { name: 'Café da manhã caprichado', description: 'Para se recuperar na manhã pós casamento', icon: 'fa-solid fa-mug-hot', value: 100 },
+      { name: 'Day Spa para os noivos', description: 'Para se recuperar na tarde pós casamento', icon: 'fa-solid fa-spa', value: 750 },
+      { name: '2 Pastéis do Manoel', description: 'De palmito e queijo - sempre um sucesso', icon: 'fa-solid fa-cheese', value: 20 },
+
+      { name: 'Aula de Ceramica', description: 'Pra ter mais canecas "bonitas"', icon: 'fa-solid fa-mug-saucer', value: 800 },      
+
+      { name: 'Investimento Estúdio Ariane Batistela', description: 'Um merchan é sempre bom', icon: 'fa-regular fa-house', value: 1000 },
+      // { name: 'Ingresso para o jogo do Grêmio', description: 'Pra chorar ou pra sorrir', icon: 'fa-solid fa-futbol', value: 150 },
+      { name: 'Maquina de Lavar Louças', description: 'Por que ninguém é de ferro', icon: 'fa-solid fa-sink', value: 2000 },
+      
     ],
   },
 
