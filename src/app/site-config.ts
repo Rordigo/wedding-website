@@ -142,9 +142,9 @@ export const siteConfig: SiteConfig = {
     heading: 'Nossa História',
     paragraphs: [
       'A gente se conheceu como não se espera conhecer alguém com quem vai se casar. A gente se conheceu como aqueles segredos que a vida guarda bem escondidos, pra serem revelados na hora ideal. A gente se conheceu num Carnaval que não era Carnaval, em fevereiro de 2021. A pandemia ainda estava ali, mas já trazia uma trégua pros nossos corações saudosos de gente, de risadas e de vida! Saudosos do mar! E assim, nos conhecemos! Rumo à praia, Ju de motorista, Rayssa de copilota, e fomos em direção à praia de Itaguaré, do ladinho de Riviera.',
-      'Nesse dia, nos tornamos amigos e a nossa amizade só cresceu! Cresceu forte e desinteressada. Do jeito que grandes amizades se mantém. O Ro se tornou aluno de dança da Nani, formaram um grupo de amigos. E assim, nós dois, juntos, fizemos novos amigos, viajamos, dançamos, cantamos, e demos boas risadas! Nos ajudamos um bom tanto também.',
+      'Nesse dia, nos tornamos amigos e a nossa amizade só cresceu! Cresceu forte e desinteressada. Do jeito que grandes amizades se mantêm. O Ro se tornou aluno de dança da Nani, formaram um grupo de amigos. E assim, nós dois, juntos, fizemos novos amigos, viajamos, dançamos, cantamos, e demos boas risadas! Nos ajudamos um bom tanto também.',
       'E como tudo muda o tempo todo, a vida mudou em 2023. Diante de um convite desinteressado de jantar, a fim de provar a nova receita do Ro, entre conversas, vinhos, risadas e jogos de tarô, demos nosso primeiro beijo. Primeiro beijo, que viria acompanhado de tantos outros, e de tanto por vir! Até chegarmos aqui, hoje, escrevendo nossa história pra vocês.',
-      'Hoje, moramos juntos na nossa casa. Temos um quebra cabeças montado, café passado, um pé de lavanda, uma iogurteira e a Ginga, dormindo com a cabeça apoiada no nosso sapato enquanto toma sol. Temos vida acontecendo! Obrigada por fazerem parte de nossas vidas, e serem testemunhas da nossa amizade e do nosso amor.',
+      'Hoje, moramos juntos na nossa casa. Temos um quebra-cabeça montado, café passado, um pé de lavanda, uma iogurteira e a Ginga, dormindo com a cabeça apoiada no nosso sapato enquanto toma sol. Temos vida acontecendo! Obrigado por fazerem parte de nossas vidas, e serem testemunhas da nossa amizade e do nosso amor.',
     ],
   },
 
@@ -162,7 +162,7 @@ export const siteConfig: SiteConfig = {
   ],
 
   schedule: [
-    { time: '18h30', title: 'Cerimônia & Recepção', description: 'O momento em que dizemos "sim", seguido dos drinks de boas-vindas.', icon: 'bi-heart' },
+    { time: '18h30', title: 'Recepção & Cerimônia', description: 'O momento em que dizemos "sim"', icon: 'bi-heart' },
     { time: '20h00', title: 'Jantar', description: 'Um jantar à mesa com discursos.', icon: 'bi-egg-fried' },
     { time: '21h00', title: 'Festa', description: 'Música e dança a noite toda.', icon: 'bi-stars' },
     { time: '01h00', title: 'Encerramento', description: 'Encerramento da celebração.', icon: 'bi-moon-stars' },
@@ -212,15 +212,15 @@ export const siteConfig: SiteConfig = {
       { name: 'Ingresso London Eye', description: 'Um pouco de diversão na nossa lua de mel', icon: 'gm-attractions', value: 500 },
       { name: 'Passeio pelos canais de Amsterdã', description: 'Um pouco de romance na nossa lua de mel', icon: 'fa-solid fa-sailboat', value: 300 },
       
-      { name: 'Café da manhã caprichado', description: 'Para se recuperar na manhã pós casamento', icon: 'fa-solid fa-mug-hot', value: 100 },
-      { name: 'Day Spa para os noivos', description: 'Para se recuperar na tarde pós casamento', icon: 'fa-solid fa-spa', value: 750 },
+      { name: 'Café da manhã caprichado', description: 'Para se recuperar na manhã pós-casamento', icon: 'fa-solid fa-mug-hot', value: 100 },
+      { name: 'Day Spa para os noivos', description: 'Para se recuperar na tarde pós-casamento', icon: 'fa-solid fa-spa', value: 750 },
       { name: '2 Pastéis do Manoel', description: 'De palmito e queijo - sempre um sucesso', icon: 'fa-solid fa-cheese', value: 20 },
 
-      { name: 'Aula de Ceramica', description: 'Pra ter mais canecas "bonitas"', icon: 'fa-solid fa-mug-saucer', value: 800 },      
+      { name: 'Aula de Cerâmica', description: 'Pra ter mais canecas "bonitas"', icon: 'fa-solid fa-mug-saucer', value: 800 },      
 
       { name: 'Investimento Estúdio Ariane Batistela', description: 'Um merchan é sempre bom', icon: 'fa-regular fa-house', value: 1000 },
       // { name: 'Ingresso para o jogo do Grêmio', description: 'Pra chorar ou pra sorrir', icon: 'fa-solid fa-futbol', value: 150 },
-      { name: 'Maquina de Lavar Louças', description: 'Por que ninguém é de ferro', icon: 'fa-solid fa-sink', value: 2000 },
+      { name: 'Máquina de Lavar Louças', description: 'Porque ninguém é de ferro', icon: 'fa-solid fa-sink', value: 2000 },
       
     ],
   },
@@ -270,7 +270,7 @@ export const siteConfig: SiteConfig = {
     {
       question: 'Há estacionamento?',
       answer:
-        'Sim, há estacionamento com manobrista no local, com valor de R$30,00 por veículo. Lembrando que haverá bar liberado, então caso planeje beber, de preferência por chamar um taxi um carro de aplicativo.',
+        'Sim, há estacionamento com manobrista no local, com valor de R$30,00 por veículo. Lembrando que haverá bar liberado, então, caso planeje beber, dê preferência a chamar um táxi ou um carro de aplicativo.',
     },
     {
       question: 'Que horas devo chegar?',
@@ -280,7 +280,7 @@ export const siteConfig: SiteConfig = {
     {
       question: 'Outras dúvidas',
       answer:
-        'Pode nos perguntar diretamente no whatsapp (11) 93338-3357',
+        'Pode nos perguntar diretamente no WhatsApp (11) 93338-3357',
     }
   ],
 
