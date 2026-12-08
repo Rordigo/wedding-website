@@ -1,5 +1,19 @@
-import { Component, computed, ElementRef, HostListener, inject, input, signal } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RevealDirective } from '../reveal.directive';
+
+/** Set when a drag ends so the click that follows it isn't treated as a tap. */
+let suppressNextClick = false;
 
 /**
  * A full-bleed strip of photos styled like a roll of camera film that scrolls
@@ -8,7 +22,8 @@ import { RevealDirective } from '../reveal.directive';
  * perforations included — moves together, since the rails live on each frame.
  *
  * Clicking the strip pauses it; clicking it again, clicking elsewhere, or
- * scrolling resumes it.
+ * scrolling the page resumes it. The strip can also be dragged back and forth
+ * by hand (touch or mouse); dragging pauses it, and the same rules resume it.
  *
  * Pass an array of image paths (e.g. ['images/01.jpg', ...]); the strip is
  * duplicated internally so the loop is seamless. Speed is constant regardless
@@ -22,12 +37,15 @@ import { RevealDirective } from '../reveal.directive';
     <div class="photo-band" appReveal>
       <div
         class="marquee-track"
-        [class.is-paused]="paused()"
-        [style.animation-duration.s]="durationSeconds()"
+        #track
+        (pointerdown)="onPointerDown($event)"
+        (pointermove)="onPointerMove($event)"
+        (pointerup)="onPointerEnd($event)"
+        (pointercancel)="onPointerEnd($event)"
       >
         @for (src of loopImages(); track $index) {
           <figure class="band-tile">
-            <img [src]="src" alt="" loading="lazy" />
+            <img [src]="src" alt="" loading="lazy" draggable="false" />
           </figure>
         }
       </div>
@@ -44,13 +62,12 @@ import { RevealDirective } from '../reveal.directive';
       .marquee-track {
         display: flex;
         width: max-content;
-        animation-name: band-scroll;
-        animation-timing-function: linear;
-        animation-iteration-count: infinite;
         will-change: transform;
-      }
-      .marquee-track.is-paused {
-        animation-play-state: paused;
+        /* Let the page scroll vertically; horizontal drags are ours. */
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
       }
 
       /* Each frame carries its own sprocket-hole rails (top + bottom) as
@@ -85,15 +102,6 @@ import { RevealDirective } from '../reveal.directive';
         transform: scale(1.05);
       }
 
-      @keyframes band-scroll {
-        from {
-          transform: translateX(0);
-        }
-        to {
-          transform: translateX(-50%);
-        }
-      }
-
       @media (max-width: 640px) {
         .band-tile {
           width: clamp(170px, 55vw, 230px);
@@ -102,17 +110,12 @@ import { RevealDirective } from '../reveal.directive';
           background-size: 10% 15px, 10% 15px;
         }
       }
-
-      @media (prefers-reduced-motion: reduce) {
-        .marquee-track {
-          animation: none;
-        }
-      }
     `,
   ],
 })
 export class PhotoBandComponent {
   private readonly hostEl = inject(ElementRef<HTMLElement>);
+  private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
 
   readonly images = input.required<string[]>();
   /** Seconds each photo takes to advance — higher is slower. */
@@ -127,9 +130,77 @@ export class PhotoBandComponent {
   /** Duration to scroll exactly one copy (half the doubled track). */
   readonly durationSeconds = computed(() => this.images().length * this.secondsPerImage());
 
+  /** Current leftward offset in px, kept within [0, one copy's width). */
+  private offset = 0;
+  private dragPointer: number | null = null;
+  private dragStartX = 0;
+  private dragStartOffset = 0;
+  private dragging = false;
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let last = performance.now();
+      let frame = 0;
+      const loop = (now: number) => {
+        const dt = Math.min(now - last, 100) / 1000;
+        last = now;
+        if (!reduceMotion && !this.paused() && !this.dragging) {
+          const half = this.halfWidth();
+          if (half > 0) this.setOffset(this.offset + (half / this.durationSeconds()) * dt);
+        }
+        frame = requestAnimationFrame(loop);
+      };
+      frame = requestAnimationFrame(loop);
+      destroyRef.onDestroy(() => cancelAnimationFrame(frame));
+    });
+  }
+
+  private halfWidth(): number {
+    return this.track().nativeElement.scrollWidth / 2;
+  }
+
+  private setOffset(value: number): void {
+    const half = this.halfWidth();
+    this.offset = half > 0 ? ((value % half) + half) % half : 0;
+    this.track().nativeElement.style.transform = `translate3d(${-this.offset}px,0,0)`;
+  }
+
+  onPointerDown(e: PointerEvent): void {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    this.dragPointer = e.pointerId;
+    this.dragStartX = e.clientX;
+    this.dragStartOffset = this.offset;
+    this.dragging = false;
+  }
+
+  onPointerMove(e: PointerEvent): void {
+    if (e.pointerId !== this.dragPointer) return;
+    const dx = e.clientX - this.dragStartX;
+    if (!this.dragging) {
+      if (Math.abs(dx) < 6) return;
+      this.dragging = true;
+      this.paused.set(true);
+      this.track().nativeElement.setPointerCapture(e.pointerId);
+    }
+    this.setOffset(this.dragStartOffset - dx);
+  }
+
+  onPointerEnd(e: PointerEvent): void {
+    if (e.pointerId !== this.dragPointer) return;
+    this.dragPointer = null;
+    if (this.dragging) {
+      this.dragging = false;
+      suppressNextClick = true;
+      setTimeout(() => (suppressNextClick = false), 0);
+    }
+  }
+
   /** Clicking this band toggles its reel; a click anywhere else resumes it. */
   @HostListener('document:click', ['$event.target'])
   onDocumentClick(target: EventTarget | null): void {
+    if (suppressNextClick) return;
     if (this.hostEl.nativeElement.contains(target as Node)) {
       this.paused.update((p) => !p);
     } else {
