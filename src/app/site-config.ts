@@ -198,7 +198,7 @@ export const siteConfig: SiteConfig = {
     intro:
       'Sua presença já é o maior presente. Mas, se desejar nos presentear, preparamos algumas opções de contribuição via Pix.',
     directPixNote:
-      'Para enviar outros valores, sem a seleção de presente, pode fazer um Pix direto para 11933383357 (Rodrigo Chioca Anater).',
+      'Para enviar outros valores, sem a seleção de presente, você pode fazer um Pix direto para 11933383357 (Rodrigo Chioca Anater).',
     gifts: [
       { name: 'Uma boa garrafa de vinho', description: 'Para celebrar bons tempos', icon: 'fa-solid fa-wine-glass', value: 200 },
       // { name: 'Uma garrafa de vinho', description: 'Para celebrar... tempos', icon: 'fa-solid fa-wine-bottle', value: 40 },
@@ -223,7 +223,7 @@ export const siteConfig: SiteConfig = {
       { name: 'Investimento Estúdio Ariane Batistela', description: 'Um merchan é sempre bom', icon: 'fa-regular fa-house', value: 1000 },
       // { name: 'Ingresso para o jogo do Grêmio', description: 'Pra chorar ou pra sorrir', icon: 'fa-solid fa-futbol', value: 150 },
       { name: 'Máquina de Lavar Louças', description: 'Porque ninguém é de ferro', icon: 'fa-solid fa-sink', value: 2000 },
-      { name: 'Robo Aspirador de Pó', description: 'Para viver no futuro', icon: 'fa-solid fa-robot', value: 1500 },
+      { name: 'Robô Aspirador de Pó', description: 'Para viver no futuro', icon: 'fa-solid fa-robot', value: 1500 },
       
     ],
   },

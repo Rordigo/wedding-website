@@ -11,7 +11,7 @@ import { siteConfig } from '../site-config';
     <section id="registry" class="section bg-cream">
       <div class="container text-center" appReveal>
         <p class="section-eyebrow">Com Gratidão</p>
-        <h2 class="section-title">Presentes &amp; Lista</h2>
+        <h2 class="section-title">Lista de Presentes</h2>
         <div class="ornament"><i class="bi bi-gift"></i></div>
         <p class="section-subtitle mb-4">{{ cfg.registry.intro }}</p>
         <a routerLink="/presentes" class="btn btn-wedding">
