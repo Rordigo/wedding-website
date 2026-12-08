@@ -201,8 +201,9 @@ export const siteConfig: SiteConfig = {
       'Para enviar outros valores, sem a seleção de presente, pode fazer um Pix direto para 11933383357 (Rodrigo Chioca Anater).',
     gifts: [
       { name: 'Uma boa garrafa de vinho', description: 'Para celebrar bons tempos', icon: 'fa-solid fa-wine-glass', value: 200 },
-      { name: 'Uma garrafa de vinho', description: 'Para celebrar... tempos', icon: 'fa-solid fa-wine-bottle', value: 40 },
+      // { name: 'Uma garrafa de vinho', description: 'Para celebrar... tempos', icon: 'fa-solid fa-wine-bottle', value: 40 },
       { name: 'Um novo disco pra nossa vitrola', description: 'Aceitamos recomendação de música', icon: 'fa-solid fa-compact-disc', value: 250 },
+      { name: 'Um jantar romântico', description: 'a luz de velas', icon: 'fa-solid fa-utensils', value: 300 },
       
       { name: 'Passagens para Chapecó', description: 'Para visitar Salgado Filho, nós dois e a Ginga (só ida)', icon: 'bi-airplane', value: 900 },
       { name: 'Passagens para Araçatuba', description: 'Para visitar Guararapes, nós dois de Buser (ida e volta)', icon: 'bi-bus-front', value: 600 },
@@ -214,13 +215,15 @@ export const siteConfig: SiteConfig = {
       
       { name: 'Café da manhã caprichado', description: 'Para se recuperar na manhã pós-casamento', icon: 'fa-solid fa-mug-hot', value: 100 },
       { name: 'Day Spa para os noivos', description: 'Para se recuperar na tarde pós-casamento', icon: 'fa-solid fa-spa', value: 750 },
-      { name: '2 Pastéis do Manoel', description: 'De palmito e queijo - sempre um sucesso', icon: 'fa-solid fa-cheese', value: 20 },
+      // { name: 'Jantar?', description: '?', icon: 'fa-solid fa-spa', value: 400 },
+      // { name: '2 Pastéis do Manoel', description: 'De palmito e queijo - sempre um sucesso', icon: 'fa-solid fa-cheese', value: 20 },
 
       { name: 'Aula de Cerâmica', description: 'Pra ter mais canecas "bonitas"', icon: 'fa-solid fa-mug-saucer', value: 800 },      
 
       { name: 'Investimento Estúdio Ariane Batistela', description: 'Um merchan é sempre bom', icon: 'fa-regular fa-house', value: 1000 },
       // { name: 'Ingresso para o jogo do Grêmio', description: 'Pra chorar ou pra sorrir', icon: 'fa-solid fa-futbol', value: 150 },
       { name: 'Máquina de Lavar Louças', description: 'Porque ninguém é de ferro', icon: 'fa-solid fa-sink', value: 2000 },
+      { name: 'Robo Aspirador de Pó', description: 'Para viver no futuro', icon: 'fa-solid fa-robot', value: 1500 },
       
     ],
   },
