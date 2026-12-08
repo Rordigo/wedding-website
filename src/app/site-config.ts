@@ -203,7 +203,7 @@ export const siteConfig: SiteConfig = {
       { name: 'Uma boa garrafa de vinho', description: 'Para celebrar bons tempos', icon: 'fa-solid fa-wine-glass', value: 200 },
       // { name: 'Uma garrafa de vinho', description: 'Para celebrar... tempos', icon: 'fa-solid fa-wine-bottle', value: 40 },
       { name: 'Um novo disco pra nossa vitrola', description: 'Aceitamos recomendação de música', icon: 'fa-solid fa-compact-disc', value: 250 },
-      { name: 'Um jantar romântico', description: 'a luz de velas', icon: 'fa-solid fa-utensils', value: 300 },
+      { name: 'Um jantar romântico', description: 'À luz de velas', icon: 'fa-solid fa-utensils', value: 300 },
       
       { name: 'Passagens para Chapecó', description: 'Para visitar Salgado Filho, nós dois e a Ginga (só ida)', icon: 'bi-airplane', value: 900 },
       { name: 'Passagens para Araçatuba', description: 'Para visitar Guararapes, nós dois de Buser (ida e volta)', icon: 'bi-bus-front', value: 600 },
