@@ -22,9 +22,34 @@ import { CartService } from '../cart.service';
           <i class="bi bi-info-circle me-2"></i>{{ cfg.registry.directPixNote }}
         </p>
 
-        <div class="row g-4 justify-content-center mt-2">
+        <div class="view-toggle" role="group" aria-label="Modo de visualização">
+          <button
+            type="button"
+            [class.active]="!compact()"
+            [attr.aria-pressed]="!compact()"
+            (click)="compact.set(false)"
+          >
+            <i class="bi bi-grid-fill"></i> Normal
+          </button>
+          <button
+            type="button"
+            [class.active]="compact()"
+            [attr.aria-pressed]="compact()"
+            (click)="compact.set(true)"
+          >
+            <i class="bi bi-grid-3x3-gap-fill"></i> Compacto
+          </button>
+        </div>
+
+        <div
+          class="row justify-content-center mt-2"
+          [class.compact]="compact()"
+          [class.g-4]="!compact()"
+          [class.g-2]="compact()"
+          [class.g-md-3]="compact()"
+        >
           @for (gift of cfg.registry.gifts; track gift.name) {
-            <div class="col-sm-6 col-lg-4">
+            <div [class]="compact() ? 'col-4' : 'col-sm-6 col-lg-4'">
               <div
                 class="gift-card h-100 d-flex flex-column text-center"
                 [class.selected]="cart.quantityOf(gift) > 0"
@@ -32,11 +57,13 @@ import { CartService } from '../cart.service';
               >
                 <div class="gift-icon"><i [class]="gift.icon"></i></div>
                 <h3 class="gift-title">{{ gift.name }}</h3>
-                <p class="text-muted mb-3">{{ gift.description }}</p>
-                <p class="gift-value">{{ formatBRL(gift.value) }}</p>
+                @if (!compact()) {
+                  <p class="text-muted mb-3">{{ gift.description }}</p>
+                }
+                <p class="gift-value">{{ compact() ? formatCompact(gift.value) : formatBRL(gift.value) }}</p>
 
                 @if (cart.quantityOf(gift) > 0) {
-                  <div class="qty-stepper mt-auto">
+                  <div class="qty-stepper" [class.mt-auto]="!compact()">
                     <button type="button" class="qty-btn" aria-label="Remover um" (click)="cart.decrement(gift)">
                       <i class="bi bi-dash-lg"></i>
                     </button>
@@ -47,8 +74,8 @@ import { CartService } from '../cart.service';
                   </div>
                   <span class="added-label"><i class="bi bi-check-lg me-1"></i>Adicionado</span>
                 } @else {
-                  <button type="button" class="btn btn-wedding mt-auto" (click)="addGift(gift)">
-                    Selecionar presente
+                  <button type="button" class="btn btn-wedding" [class.mt-auto]="!compact()" (click)="addGift(gift)">
+                    {{ compact() ? 'Selecionar' : 'Selecionar presente' }}
                   </button>
                 }
               </div>
@@ -98,6 +125,33 @@ import { CartService } from '../cart.service';
         border-radius: 0.75rem;
         color: var(--ink);
         font-size: 0.95rem;
+      }
+      .view-toggle {
+        display: flex;
+        justify-content: center;
+        gap: 0.25rem;
+        width: fit-content;
+        margin: 1.5rem auto 0.5rem;
+        padding: 0.25rem;
+        border-radius: 2rem;
+        background: var(--sand);
+      }
+      .view-toggle button {
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        padding: 0.4rem 1rem;
+        border-radius: 2rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+      .view-toggle button.active {
+        background: var(--gold-dark);
+        color: #fff;
       }
       .gift-card {
         background: var(--white);
@@ -173,6 +227,63 @@ import { CartService } from '../cart.service';
         font-size: 0.78rem;
         text-transform: uppercase;
         letter-spacing: 0.1em;
+      }
+
+
+      /* Modo compacto: três por linha, ícones menores, sem descrição */
+      .compact .gift-card {
+        padding: 1.25rem 0.6rem;
+      }
+      .compact .gift-icon {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 0.7rem;
+        font-size: 1.15rem;
+      }
+      .compact .gift-title {
+        font-size: 1rem;
+        line-height: 1.2;
+        margin-bottom: 0.4rem;
+      }
+      .compact .gift-value {
+        font-size: 1.4rem;
+        margin: auto 0 0.8rem; /* price (and actions below) sit at the card bottom */
+        white-space: nowrap;
+      }
+      .compact .qty-stepper {
+        gap: 0.5rem;
+      }
+      .compact .qty-btn {
+        width: 30px;
+        height: 30px;
+      }
+      .compact .gift-card .btn {
+        padding: 0.45rem 0.4rem;
+        font-size: 0.72rem;
+      }
+      .compact .added-label {
+        margin-top: 0.5rem;
+      }
+      @media (min-width: 768px) {
+        .compact .gift-card {
+          padding: 1.75rem 1rem;
+        }
+        .compact .gift-icon {
+          width: 54px;
+          height: 54px;
+          font-size: 1.4rem;
+        }
+        .compact .gift-title {
+          font-size: 1.15rem;
+        }
+        .compact .gift-value {
+          font-size: 1.6rem;
+        }
+      }
+      @media (max-width: 399.98px) {
+        .compact .gift-value {
+          font-size: 1.2rem;
+        }
       }
 
       /* Botão flutuante */
@@ -268,6 +379,11 @@ import { CartService } from '../cart.service';
   ],
 })
 export class GiftsPageComponent {
+  /** Alterna entre o layout normal e o compacto (3 por linha); compacto por padrão no celular. */
+  readonly compact = signal(
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 575.98px)').matches,
+  );
+
   readonly cfg = siteConfig;
   readonly cart = inject(CartService);
   private readonly router = inject(Router);
@@ -276,6 +392,15 @@ export class GiftsPageComponent {
 
   formatBRL(value: number): string {
     return 'R$ ' + value.toFixed(2).replace('.', ',');
+  }
+
+  /** Versão curta: espaço sem quebra e sem centavos quando o valor é inteiro. */
+  formatCompact(value: number): string {
+    const num = value.toLocaleString('pt-BR', {
+      minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+      maximumFractionDigits: 2,
+    });
+    return 'R$\u00a0' + num;
   }
 
   addGift(gift: PixGift): void {
